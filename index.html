@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD Papers</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#70798c;
+    --primary:#5b5cf0;
+    --primary2:#7c3aed;
+    --border:#e7e9f0;
+    --shadow:0 15px 40px rgba(30,35,70,.08);
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+body.dark{
+    --bg:#0c1020;
+    --card:#151b2e;
+    --text:#f4f6ff;
+    --muted:#9ba4bb;
+    --border:#252d45;
+    --shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+/* NAVBAR */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+.dark nav{
+    background:rgba(12,16,32,.82);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    color:var(--primary);
+}
+
+.logo span{
+    color:var(--text);
+}
+
+.navlinks{
+    display:flex;
+    gap:28px;
+    list-style:none;
+}
+
+.navlinks a{
+    text-decoration:none;
+    color:var(--muted);
+    font-size:14px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.navlinks a:hover{
+    color:var(--primary);
+}
+
+.nav-actions{
+    display:flex;
+    gap:10px;
+}
+
+.icon-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    width:40px;
+    height:40px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.menu{
+    display:none;
+}
+
+/* HERO */
+
+.hero{
+    min-height:520px;
+    padding:90px 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(124,58,237,.15),transparent 30%),
+        radial-gradient(circle at 10% 70%,rgba(91,92,240,.13),transparent 30%);
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.badge{
+    display:inline-flex;
+    padding:8px 14px;
+    border-radius:30px;
+    background:rgba(91,92,240,.1);
+    color:var(--primary);
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.05;
+    letter-spacing:-3px;
+    margin-bottom:22px;
+}
+
+.gradient{
+    background:linear-gradient(90deg,#5b5cf0,#9b5cff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.7;
+    max-width:550px;
+}
+
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:30px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:14px 20px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:700;
+    font-size:14px;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.primary{
+    color:white;
+    background:linear-gradient(135deg,var(--primary),var(--primary2));
+    box-shadow:0 10px 25px rgba(91,92,240,.25);
+}
+
+.secondary{
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+/* HERO CARD */
+
+.hero-card{
+    width:340px;
+    padding:24px;
+    border-radius:28px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    transform:rotate(3deg);
+}
+
+.hero-card-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.paper-icon{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:#eeeefe;
+    color:var(--primary);
+    font-size:22px;
+}
+
+.status{
+    background:#e9fff2;
+    color:#1c9a5d;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.hero-card h3{
+    margin-bottom:10px;
+}
+
+.hero-card p{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.progress{
+    height:8px;
+    background:var(--border);
+    border-radius:20px;
+    margin-top:22px;
+    overflow:hidden;
+}
+
+.progress div{
+    width:78%;
+    height:100%;
+    background:linear-gradient(90deg,var(--primary),#a855f7);
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    padding:0 7%;
+    margin-top:-35px;
+    position:relative;
+}
+
+.stat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:24px;
+    box-shadow:var(--shadow);
+}
+
+.stat h2{
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.stat p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* SECTION */
+
+section{
+    padding:85px 7%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:var(--muted);
+}
+
+/* SEARCH */
+
+.search-box{
+    max-width:900px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:10px;
+}
+
+.input,
+select{
+    width:100%;
+    padding:14px 16px;
+    border-radius:13px;
+    border:1px solid var(--border);
+    outline:none;
+    background:var(--card);
+    color:var(--text);
+}
+
+/* PAPERS */
+
+.paper-grid{
+    margin-top:35px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.paper{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:22px;
+    transition:.25s;
+}
+
+.paper:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+}
+
+.paper-head{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:18px;
+}
+
+.pdf{
+    width:45px;
+    height:45px;
+    display:grid;
+    place-items:center;
+    border-radius:13px;
+    background:#fff0f0;
+    color:#e44;
+    font-weight:800;
+}
+
+.year{
+    color:var(--primary);
+    background:rgba(91,92,240,.1);
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.paper h3{
+    margin-bottom:8px;
+}
+
+.paper p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.tags{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin:15px 0;
+}
+
+.tag{
+    font-size:10px;
+    padding:6px 9px;
+    border-radius:8px;
+    background:var(--bg);
+    color:var(--muted);
+}
+
+.paper-buttons{
+    display:flex;
+    gap:8px;
+}
+
+.paper-buttons button{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    cursor:pointer;
+    font-weight:600;
+}
+
+.paper-buttons .view{
+    background:var(--primary);
+    color:white;
+    border:none;
+}
+
+/* SUBJECTS */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.subject{
+    background:var(--card);
+    border:1px solid var(--border);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.subject:hover{
+    transform:translateY(-5px);
+    border-color:var(--primary);
+}
+
+.subject-icon{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.subject p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* COUNTDOWN */
+
+.countdown-area{
+    background:linear-gradient(135deg,#101638,#31226b);
+    color:white;
+    border-radius:30px;
+    padding:50px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.countdown-area p{
+    color:#bdc4df;
+    margin-top:10px;
+}
+
+.countdown{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.time{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:15px;
+    padding:15px;
+    min-width:75px;
+    text-align:center;
+}
+
+.time strong{
+    display:block;
+    font-size:27px;
+}
+
+.time span{
+    font-size:10px;
+    color:#bbc1d7;
+}
+
+/* UPLOAD */
+
+.upload-box{
+    max-width:700px;
+    margin:auto;
+    padding:35px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:25px;
+    box-shadow:var(--shadow);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 7%;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:2000;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal-box{
+    background:var(--card);
+    color:var(--text);
+    width:600px;
+    max-width:100%;
+    border-radius:22px;
+    padding:30px;
+}
+
+.close{
+    float:right;
+    border:none;
+    background:none;
+    color:var(--text);
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* TOAST */
+
+.toast{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:#151a2d;
+    color:white;
+    padding:14px 18px;
+    border-radius:12px;
+    transform:translateY(100px);
+    opacity:0;
+    transition:.3s;
+    z-index:3000;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+    .navlinks{
+        display:none;
+        position:absolute;
+        top:75px;
+        left:0;
+        width:100%;
+        background:var(--card);
+        padding:20px;
+        flex-direction:column;
+    }
+
+    .navlinks.active{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding-top:60px;
+        flex-direction:column;
+    }
+
+    .hero-card{
+        width:100%;
+        max-width:350px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .paper-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .subject-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .countdown-area{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .stats,
+    .paper-grid,
+    .subject-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-box{
+        grid-template-columns:1fr;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .countdown-area{
+        padding:30px 20px;
+    }
+
+    .countdown{
+        flex-wrap:wrap;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">MD <span>Papers</span></div>
+
+    <ul class="navlinks" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#papers">Past Papers</a></li>
+        <li><a href="#subjects">Subjects</a></li>
+        <li><a href="#countdown">Countdown</a></li>
+        <li><a href="#upload">Upload</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <button class="icon-btn" onclick="toggleDark()">☾</button>
+        <button class="icon-btn menu" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">🚀 Student Learning Platform</div>
+
+        <h1>
+            Study Smarter with
+            <span class="gradient">MD Papers.</span>
+        </h1>
+
+        <p>
+            Find past papers, practice for your exams,
+            upload papers and track your exam countdown
+            — all in one modern platform.
+        </p>
+
+        <div class="buttons">
+            <a href="#papers">
+                <button class="btn primary">Browse Papers →</button>
+            </a>
+
+            <a href="#upload">
+                <button class="btn secondary">Upload Paper</button>
+            </a>
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="hero-card-top">
+
+            <div class="paper-icon">📄</div>
+
+            <div class="status">● LIVE</div>
+
+        </div>
+
+        <h3>2025 Grade 11 Science</h3>
+
+        <p>
+            Term Test • Sinhala Medium
+        </p>
+
+        <div class="progress">
+            <div></div>
+        </div>
+
+        <p style="margin-top:10px;">
+            Popular this week
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+    <div class="stat">
+        <h2 id="paperCount">0</h2>
+        <p>Past Papers</p>
+    </div>
+
+    <div class="stat">
+        <h2>08+</h2>
+        <p>Subjects</p>
+    </div>
+
+    <div class="stat">
+        <h2>10+</h2>
+        <p>Years</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Available</p>
+    </div>
+
+</div>
+
+
+<!-- PAPERS -->
+
+<section id="papers">
+
+    <div class="section-title">
+        <h2>Past Papers</h2>
+        <p>Search and find the paper you need.</p>
+    </div>
+
+    <div class="search-box">
+
+        <input
+            class="input"
+            id="search"
+            placeholder="🔎 Search past papers..."
+            oninput="filterPapers()"
+        >
+
+        <select id="subjectFilter" onchange="filterPapers()">
+            <option value="">All Subjects</option>
+            <option>Science</option>
+            <option>Mathematics</option>
+            <option>ICT</option>
+            <option>History</option>
+            <option>English</option>
+        </select>
+
+        <select id="gradeFilter" onchange="filterPapers()">
+            <option value="">All Grades</option>
+            <option>Grade 10</option>
+            <option>Grade 11</option>
+            <option>O/L</option>
+        </select>
+
+        <select id="yearFilter" onchange="filterPapers()">
+            <option value="">All Years</option>
+            <option>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+        </select>
+
+    </div>
+
+
+    <div class="paper-grid" id="paperGrid">
+
+        <div class="paper"
+             data-subject="Science"
+             data-grade="Grade 11"
+             data-year="2025">
+
+            <div class="paper-head">
+                <div class="pdf">PDF</div>
+                <div class="year">2025</div>
+            </div>
+
+            <h3>Grade 11 Science</h3>
+
+            <p>Term Test Paper</p>
+
+            <div class="tags">
+                <span class="tag">Science</span>
+                <span class="tag">Grade 11</span>
+                <span class="tag">Sinhala</span>
+            </div>
+
+            <div class="paper-buttons">
+                <button class="view"
+                    onclick="openModal('Grade 11 Science - 2025')">
+                    View
+                </button>
+
+                <button onclick="downloadDemo()">
+                    Download
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="paper"
+             data-subject="Mathematics"
+             data-grade="O/L"
+             data-year="2025">
+
+            <div class="paper-head">
+                <div class="pdf">PDF</div>
+                <div class="year">2025</div>
+            </div>
+
+            <h3>O/L Mathematics</h3>
+
+            <p>Past Examination Paper</p>
+
+            <div class="tags">
+                <span class="tag">Mathematics</span>
+                <span class="tag">O/L</span>
+                <span class="tag">Sinhala</span>
+            </div>
+
+            <div class="paper-buttons">
+                <button class="view"
+                    onclick="openModal('O/L Mathematics - 2025')">
+                    View
+                </button>
+
+                <button onclick="downloadDemo()">
+                    Download
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="paper"
+             data-subject="ICT"
+             data-grade="Grade 11"
+             data-year="2024">
+
+            <div class="paper-head">
+                <div class="pdf">PDF</div>
+                <div class="year">2024</div>
+            </div>
+
+            <h3>Grade 11 ICT</h3>
+
+            <p>School Term Test</p>
+
+            <div class="tags">
+                <span class="tag">ICT</span>
+                <span class="tag">Grade 11</span>
+                <span class="tag">English</span>
+            </div>
+
+            <div class="paper-buttons">
+                <button class="view"
+                    onclick="openModal('Grade 11 ICT - 2024')">
+                    View
+                </button>
+
+                <button onclick="downloadDemo()">
+                    Download
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section id="subjects">
+
+    <div class="section-title">
+
+        <h2>Explore Subjects</h2>
+
+        <p>
+            Choose a subject and start practicing.
+        </p>
+
+    </div>
+
+
+    <div class="subject-grid">
+
+        <div class="subject">
+            <div class="subject-icon">🔬</div>
+            <h3>Science</h3>
+            <p>120+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">📐</div>
+            <h3>Mathematics</h3>
+            <p>150+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">💻</div>
+            <h3>ICT</h3>
+            <p>90+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">📜</div>
+            <h3>History</h3>
+            <p>100+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">📖</div>
+            <h3>English</h3>
+            <p>80+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">📝</div>
+            <h3>Sinhala</h3>
+            <p>70+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">💼</div>
+            <h3>Commerce</h3>
+            <p>85+ Papers</p>
+        </div>
+
+        <div class="subject">
+            <div class="subject-icon">☸️</div>
+            <h3>Buddhism</h3>
+            <p>60+ Papers</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section id="countdown">
+
+    <div class="countdown-area">
+
+        <div>
+
+            <div class="badge">
+                ⏳ Exam Countdown
+            </div>
+
+            <h2 style="font-size:38px;">
+                O/L Examination 2026
+            </h2>
+
+            <p>
+                Keep track of your exam and prepare
+                before the final day.
+            </p>
+
+        </div>
+
+
+        <div class="countdown">
+
+            <div class="time">
+                <strong id="days">00</strong>
+                <span>DAYS</span>
+            </div>
+
+            <div class="time">
+                <strong id="hours">00</strong>
+                <span>HOURS</span>
+            </div>
+
+            <div class="time">
+                <strong id="minutes">00</strong>
+                <span>MINUTES</span>
+            </div>
+
+            <div class="time">
+                <strong id="seconds">00</strong>
+                <span>SECONDS</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- UPLOAD -->
+
+<section id="upload">
+
+    <div class="section-title">
+
+        <h2>Upload a Past Paper</h2>
+
+        <p>
+            Share useful papers with other students.
+        </p>
+
+    </div>
+
+
+    <div class="upload-box">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Paper Title</label>
+
+                <input
+                    class="input"
+                    id="paperTitle"
+                    placeholder="Example: Grade 11 Science 2025"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Subject</label>
+
+                <select id="uploadSubject">
+                    <option>Science</option>
+                    <option>Mathematics</option>
+                    <option>ICT</option>
+                    <option>History</option>
+                    <option>English</option>
+                    <option>Sinhala</option>
+                    <option>Commerce</option>
+                    <option>Buddhism</option>
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Grade</label>
+
+                <select id="uploadGrade">
+                    <option>Grade 10</option>
+                    <option>Grade 11</option>
+                    <option>O/L</option>
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Year</label>
+
+                <input
+                    class="input"
+                    id="uploadYear"
+                    type="number"
+                    placeholder="2026"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>Select PDF</label>
+
+                <input
+                    class="input"
+                    id="pdfFile"
+                    type="file"
+                    accept=".pdf"
+                >
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn primary"
+            onclick="uploadPaper()"
+            style="width:100%;margin-top:10px;">
+            ⬆ Upload Paper
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <strong style="color:var(--primary);">
+            MD Papers
+        </strong>
+        <br>
+        Learn • Practice • Succeed
+    </div>
+
+    <div>
+        © 2026 MD Papers
+    </div>
+
+</footer>
+
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <button class="close"
+            onclick="closeModal()">×</button>
+
+        <h2 id="modalTitle">
+            Paper Viewer
+        </h2>
+
+        <p style="margin-top:15px;color:var(--muted);">
+            PDF preview will appear here when a real PDF
+            is connected to the paper.
+        </p>
+
+        <button
+            class="btn primary"
+            style="margin-top:25px;"
+            onclick="closeModal()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div class="toast" id="toast">
+    Done!
+</div>
+
+
+<script>
+
+/* DARK MODE */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
+
+}
+
+if(localStorage.getItem("darkMode") === "true"){
+    document.body.classList.add("dark");
+}
+
+
+/* MOBILE MENU */
+
+function toggleMenu(){
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+
+/* SEARCH + FILTER */
+
+function filterPapers(){
+
+    const search =
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    const subject =
+        document.getElementById("subjectFilter")
+        .value;
+
+    const grade =
+        document.getElementById("gradeFilter")
+        .value;
+
+    const year =
+        document.getElementById("yearFilter")
+        .value;
+
+    const papers =
+        document.querySelectorAll(".paper");
+
+    papers.forEach(paper => {
+
+        const text =
+            paper.innerText.toLowerCase();
+
+        const matchSearch =
+            text.includes(search);
+
+        const matchSubject =
+            !subject ||
+            paper.dataset.subject === subject;
+
+        const matchGrade =
+            !grade ||
+            paper.dataset.grade === grade;
+
+        const matchYear =
+            !year ||
+            paper.dataset.year === year;
+
+        paper.style.display =
+            matchSearch &&
+            matchSubject &&
+            matchGrade &&
+            matchYear
+            ? "block"
+            : "none";
+
+    });
+
+}
+
+
+/* COUNTDOWN */
+
+const examDate =
+    new Date("December 15, 2026 08:00:00").getTime();
+
+function updateCountdown(){
+
+    const now = new Date().getTime();
+
+    const distance = examDate - now;
+
+    if(distance <= 0){
+
+        document.getElementById("days").innerText = "00";
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        return;
+
+    }
+
+    const days =
+        Math.floor(distance /
+        (1000 * 60 * 60 * 24));
+
+    const hours =
+        Math.floor(
+            (distance %
+            (1000 * 60 * 60 * 24)) /
+            (1000 * 60 * 60)
+        );
+
+    const minutes =
+        Math.floor(
+            (distance %
+            (1000 * 60 * 60)) /
+            (1000 * 60)
+        );
+
+    const seconds =
+        Math.floor(
+            (distance %
+            (1000 * 60)) /
+            1000
+        );
+
+    document.getElementById("days")
+        .innerText = String(days).padStart(2,"0");
+
+    document.getElementById("hours")
+        .innerText = String(hours).padStart(2,"0");
+
+    document.getElementById("minutes")
+        .innerText = String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds")
+        .innerText = String(seconds).padStart(2,"0");
+
+}
+
+setInterval(updateCountdown,1000);
+
+updateCountdown();
+
+
+/* MODAL */
+
+function openModal(title){
+
+    document.getElementById("modalTitle")
+        .innerText = title;
+
+    document.getElementById("modal")
+        .style.display = "flex";
+
+}
+
+function closeModal(){
+
+    document.getElementById("modal")
+        .style.display = "none";
+
+}
+
+
+/* DOWNLOAD DEMO */
+
+function downloadDemo(){
+
+    showToast(
+        "Connect a real PDF file to enable downloading."
+    );
+
+}
+
+
+/* UPLOAD */
+
+function uploadPaper(){
+
+    const title =
+        document.getElementById("paperTitle").value;
+
+    const file =
+        document.getElementById("pdfFile").files[0];
+
+    if(!title || !file){
+
+        showToast(
+            "Please enter a title and select a PDF."
+        );
+
+        return;
+
+    }
+
+    if(file.type !== "application/pdf"){
+
+        showToast(
+            "Only PDF files are allowed."
+        );
+
+        return;
+
+    }
+
+    const uploadData = {
+
+        title:title,
+
+        subject:
+        document.getElementById("uploadSubject").value,
+
+        grade:
+        document.getElementById("uploadGrade").value,
+
+        year:
+        document.getElementById("uploadYear").value,
+
+        fileName:file.name
+
+    };
+
+    let papers =
+        JSON.parse(
+            localStorage.getItem("mdPapers") || "[]"
+        );
+
+    papers.push(uploadData);
+
+    localStorage.setItem(
+        "mdPapers",
+        JSON.stringify(papers)
+    );
+
+    document.getElementById("paperTitle").value = "";
+
+    document.getElementById("pdfFile").value = "";
+
+    showToast(
+        "Paper uploaded successfully!"
+    );
+
+}
+
+
+/* TOAST */
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },3000);
+
+}
+
+
+/* ANIMATED PAPER COUNTER */
+
+let count = 0;
+
+const target = 540;
+
+const counter =
+    document.getElementById("paperCount");
+
+const interval =
+    setInterval(() => {
+
+        count += 10;
+
+        if(count >= target){
+
+            count = target;
+
+            clearInterval(interval);
+
+        }
+
+        counter.innerText = count + "+";
+
+    },30);
+
+</script>
+
+</body>
+</html>
